@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unwrap</title>
+<meta name="claude:search" content="A gift-wrapping page for links. You paste a web address, choose a setting, wrapping paper, ribbon and tag, and get a link to send. The person who opens it finds a realistic wrapped box on a table, in snow, in a meadow or by the sea, pulls the ribbon, opens the paper, lifts the lid and reads a card with the link inside. They can wrap it again for someone else.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Someone wrapped something for you.">
+<meta property="og:title" content="Something for you">
+<meta property="og:description" content="It's wrapped. Pull the ribbon to open it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://markplaga.github.io/unwrap/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#17130f">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/hand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="load">
+<main>
+  <section id="stage" aria-label="The gift">
+    <video id="cam" playsinline muted hidden></video>
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div id="veil"><p id="hello"></p></div>
+    <div id="tools">
+      <button id="room" type="button" hidden>See it in your room</button>
+      <button id="sound" type="button" aria-pressed="true" aria-label="Sound">Sound on</button>
+    </div>
+    <button id="act" type="button" hidden></button>
+    <p id="live" class="sr" aria-live="polite"></p>
+  </section>
+
+  <article id="card" tabindex="-1" hidden aria-label="The card inside">
+    <div class="paper">
+      <p id="cTo" class="hand"></p>
+      <h1 id="cTitle"></h1>
+      <p id="cNote" class="hand"></p>
+      <p id="cFrom" class="hand"></p>
+      <a id="cOpen" rel="noopener noreferrer nofollow" target="_blank">Open it</a>
+      <p id="cWhere"></p>
+      <p id="cTrail"></p>
+    </div>
+    <div class="after"><button id="pass" type="button">Pass it on</button><button id="again" type="button">Wrap it back up</button></div>
+  </article>
+
+  <form id="wrap" hidden autocomplete="off" novalidate>
+    <h1 id="wTitle">Wrap a link</h1>
+    <label for="url">The link you're giving</label>
+    <input id="url" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste a web address" aria-describedby="urlMsg">
+    <p id="urlMsg" class="msg" aria-live="polite"></p>
+    <div class="two"><div><label for="to">For</label><input id="to" maxlength="40" placeholder="Their name"></div><div><label for="from">From</label><input id="from" maxlength="40" placeholder="Your name"></div></div>
+    <fieldset><legend>Where they'll find it</legend><div id="scenes" class="row pics"></div></fieldset>
+    <fieldset><legend>Paper</legend><div id="papers" class="row sw"></div></fieldset>
+    <fieldset><legend>Ribbon</legend><div id="ribbons" class="row dots"></div></fieldset>
+    <label for="title">What it is <span>(optional, they see this last)</span></label>
+    <input id="title" maxlength="80" placeholder="The song I keep playing">
+    <label for="note">A note inside <span>(optional)</span></label>
+    <textarea id="note" maxlength="400" rows="3" placeholder="Why it made you think of them"></textarea>
+    <div class="go"><button id="done" type="submit">Finish wrapping</button></div>
+  </form>
+
+  <section id="give" hidden aria-label="Give it">
+    <h1 id="gTitle">It's ready to give</h1>
+    <p id="gText">Send this link. They'll find the gift waiting, and only see where it leads once they've opened it.</p>
+    <label for="gLink" class="sr">Gift link</label><input id="gLink" readonly>
+    <div class="btns"><button id="send" type="button">Send it</button><button id="copy" type="button">Copy link</button></div>
+    <div class="btns quiet"><button id="peek" type="button">Open it as they will</button><button id="back" type="button">Change something</button></div>
+    <p id="gMsg" class="msg" aria-live="polite"></p>
+  </section>
+</main>
+<noscript><p style="padding:24px">This gift needs JavaScript to open.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
