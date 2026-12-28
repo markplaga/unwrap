@@ -47,7 +47,7 @@ function auto(ms, fn, end) { tween = { t: 0, ms: calm ? Math.min(ms, 600) : ms, 
 const ease = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
 function advance() { // one tap does the whole step
   snd.wake(); const p = gift.phase; if (tween || view !== 'open') return; $('act').hidden = true;
-  if (p === 'ribbon') { const c = gift.tails.t1.p, a = c[c.length - 1].clone(), b = new T.Vector3(.150, .10, .30); auto(1500, t => { const e = ease(t); gift.setPull(a.clone().lerp(b, e).add(new T.Vector3(0, .05 * Math.sin(Math.PI * e), 0))); }); }
+  if (p === 'ribbon') { const c = gift.tails.t1.p, a = c[c.length - 1].clone(), b = new T.Vector3(.150, .10, .30); auto(1500, t => { const e = ease(t); gift.setPull(a.clone().lerp(b, e).add(new T.Vector3(0, .05 * Math.sin(Math.PI * e), 0))); }, () => { if (gift.phase === 'ribbon') gift.release(); }); }
   else if (p === 'paper') { const s = gift.p; auto(2600 * (1 - s) + 200, t => { gift.wantP = s + (1 - s) * ease(t); }, () => { gift.phase = 'lid'; hint('lid'); snd.thud(.8); }); }
   else if (p === 'lid') { const s = gift.l; auto(1300 * (1 - s) + 150, t => { gift.wantL = s + (1 - s) * ease(t); }, () => { gift.phase = 'card'; snd.thud(.7); setTimeout(() => view === 'open' && gift.phase === 'card' && showCard(), 450); }); }
 }
@@ -120,7 +120,7 @@ const passIt = $('pass').onclick; $('pass').onclick = () => { if (peeked) { draf
 let last = 0, slow = 0, n = 0, prev = { x: 0, y: 0, z: 0 };
 function frame(now, xr) {
   const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; if (document.hidden) return;
-  if (tween) { const k = tween; k.t += dt * 1000; k.fn(Math.min(1, k.t / k.ms)); if (gift.phase === 'falling') tween = null; else if (k.t >= k.ms && (gift.phase !== 'ribbon' || k.t > k.ms + 1500)) { tween = null; k.end?.(); } }
+  if (tween) { const k = tween; k.t += dt * 1000; k.fn(Math.min(1, k.t / k.ms)); if (gift.phase === 'falling') tween = null; else if (k.t >= k.ms && (gift.phase !== 'ribbon' || k.t > k.ms + 700)) { tween = null; k.end?.(); } }
   const p0 = gift.p, busy = gift.update(dt), t1 = gift.tails.t1.p, e = t1[t1.length - 1], v = e.distanceTo(prev.v ||= e.clone()) / dt; prev.v.copy(e);
   snd.silk(gift.phase === 'ribbon' && (hold || tween) || gift.phase === 'falling' && gift.free < .9 ? Math.min(1, v * .9) : 0); snd.rustle(Math.min(1, Math.abs(gift.p - p0) / dt * 1.6));
   const f = calm ? 1 : 1 - Math.exp(-dt * 1.7); for (const k in cam) cam[k] += (camTo[k] - cam[k]) * f; if (!room?.on) { Object.assign(stage.view, cam); stage.frame(); }

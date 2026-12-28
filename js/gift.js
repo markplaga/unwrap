@@ -202,7 +202,7 @@ export class Gift {
     this.kick = 1; this.tagFall = 0; this.phase = 'falling';
   }
   update(dt) {
-    dt = Math.min(dt, .034); this.time += dt; let busy = false; const h = 1 / 120, n = Math.max(1, Math.round(dt / h));
+    dt = Math.min(dt, .05); this.time += dt; let busy = false; const h = 1 / 120, n = Math.max(1, Math.round(dt / h));
     if (this.free === null) {
       const c = this.tails.t1, e = c.p.length - 1;
       if (this.pull) { c.pin.set(e, this.pull.clone()); const reach = this.pull.distanceTo(c.pin.get(0)), want = cl((reach - .085) / .20); this.r += (Math.max(want, this.r - dt * .6) - this.r) * Math.min(1, dt * 12); busy = true; } else { c.pin.delete(e); if (this.r > 0 && this.phase === 'ribbon') { this.r = Math.max(0, this.r - dt * .9); busy = true; this.settle = .8; } }
