@@ -1,7 +1,8 @@
 @font-face{font-family:"Gift Hand";src:url(fonts/hand.woff2) format("woff2");font-display:block}
 @font-face{font-family:"Hanken";src:url(fonts/sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1815);--ink:light-dark(#1d1a17,#f4efe7);--soft:light-dark(#6a625a,#b3a99c);--line:light-dark(#d9d3cb,#3d372f);--field:light-dark(#f5f2ee,#26221d);--red:light-dark(#8c0f1c,#c8323f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#1d1a17;--soft:#6a625a;--line:#d9d3cb;--field:#f5f2ee;--red:#8c0f1c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1815;--ink:#f4efe7;--soft:#b3a99c;--line:#3d372f;--field:#26221d;--red:#e0505c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1815;--ink:#f4efe7;--soft:#b3a99c;--line:#3d372f;--field:#26221d;--red:#e0505c}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:#17130f;color:var(--ink);font:16px/1.5 Hanken,system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
@@ -60,7 +61,7 @@ fieldset{border:0;margin:18px 0 0;padding:0}legend{margin-top:0}
 .btns.one{grid-template-columns:1fr}
 @media(min-width:860px){
   [data-view=wrap] #stage,[data-view=give] #stage{height:auto;inset:0 420px 0 0}
-  #wrap,#give{inset:0 0 0 auto;width:420px;padding:32px 28px 0}.row{margin:0 -28px;padding-inline:28px}.go{margin-inline:-28px;padding-inline:28px}
+  #wrap,#give{inset:0 0 0 auto;width:420px;padding:32px 28px 0}.row{margin:0;padding-inline:4px;flex-wrap:wrap;overflow:visible;row-gap:14px}.go{margin-inline:-28px;padding-inline:28px}
   #give{align-content:center;display:grid}
 }
 @media(max-height:560px) and (min-width:560px) and (max-width:859px){[data-view=wrap] #stage,[data-view=give] #stage{height:100%;right:50%}#wrap,#give{inset:0 0 0 50%}}
