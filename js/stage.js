@@ -1,6 +1,7 @@
 // The stage: a photographed-looking setting, light measured from that setting, and soft shadows that ground the gift in it.
 import * as T from '../vendor/three.module.min.js';
 import { LIGHT } from './scenes.gen.js';
+import { loadImage } from './load.js';
 
 export const SCENES = {
   evening: { name: 'Evening', flames: [[.713, .665, .10], [.642, .628, .085], [.792, .702, .10]], sway: [2, 0] },
@@ -129,8 +130,7 @@ export class Stage {
   async loadScene(id) {
     if (this.cache[id]) return this.cache[id];
     return this.cache[id] = (async () => {
-      const img = async src => { const i = new Image(); i.src = src; await i.decode(); return i; };
-      const [plate, env] = await Promise.all([img(`img/${id}.webp`), img(`img/${id}-env.webp`)]);
+      const [plate, env] = await Promise.all([loadImage(`img/${id}.webp`), loadImage(`img/${id}-env.webp`)]);
       const t = new T.Texture(plate); t.colorSpace = T.NoColorSpace; t.minFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true;
       const w = env.width, h = env.height, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(env, 0, 0); const d = g.getImageData(0, 0, w, h).data;
       const f = new Float32Array(w * h * 4), dec = v => v < 1 ? 0 : 2 ** (v / 255 * 16 - 10), pix = [];

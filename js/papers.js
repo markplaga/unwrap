@@ -1,4 +1,5 @@
 // Wrapping papers and ribbons. Every pattern is drawn to a repeating tile at print scale.
+import { loadImage } from './load.js';
 const TAU = Math.PI * 2;
 const rng = s => () => ((s = Math.imul(s ^ s >>> 15, 1 | s) + 0x6D2B79F5 | 0, (s ^ s >>> 14) >>> 0) / 4294967296);
 const canvas = n => { const c = document.createElement('canvas'); c.width = c.height = n; return c; };
@@ -62,7 +63,7 @@ const cache = {};
 export async function paperCanvas(id, n = 1024) {
   const key = id + n; if (cache[key]) return cache[key];
   const p = PAPERS[id], c = canvas(n), m = p.foil ? canvas(n) : null, g = c.getContext('2d');
-  if (p.image) { const i = new Image(); i.src = p.image; await i.decode(); g.drawImage(i, 0, 0, n, n); }
+  if (p.image) { const i = await loadImage(p.image); g.drawImage(i, 0, 0, n, n); }
   else { const mg = m && m.getContext('2d'); if (mg) { mg.fillStyle = '#000'; mg.fillRect(0, 0, n, n); } p.draw(g, n, mg); }
   return cache[key] = { color: c, metal: m };
 }

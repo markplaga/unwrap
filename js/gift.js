@@ -1,5 +1,6 @@
 // The gift itself: a box, a sheet of paper that really folds and unfolds, a silk ribbon that behaves like one, and a tag.
 import { T, YAW, PlaneShadow } from './stage.js';
+import { loadImage } from './load.js';
 import { PAPERS, RIBBONS, paperCanvas } from './papers.js';
 
 export const W = .24, D = .17, H = .11, E = .0826, BK = .07;
@@ -104,7 +105,7 @@ export class Gift {
     const top = this.top = new PlaneShadow(stage, { res: 512, half: new T.Vector2(W / 2, D / 2), layer: 2 }), front = this.front = new PlaneShadow(stage, { res: 384, half: new T.Vector2(W / 2, H / 2), layer: 3 });
     top.place(V(0, H + .0006, 0), V(1, 0, 0), V(0, 0, -1), V(0, 1, 0)); front.place(V(0, H / 2, D / 2 + .0012), V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)); stage.planes = [stage.ground, top, front];
     this.u = { tTop: { value: top.texture }, tFront: { value: front.texture }, tGround: { value: stage.ground.texture }, closed: { value: 1 }, boxed: { value: 1 } };
-    const tl = new T.TextureLoader(); this.nmap = tl.load('img/paper-n.webp', () => { this.moving = 2; }); this.nmap.wrapS = this.nmap.wrapT = T.RepeatWrapping; this.nmap.repeat.set(1 / .30, 1 / .30); this.nmap.anisotropy = 8;
+    this.nmap = new T.Texture(); loadImage('img/paper-n.webp').then(i => { this.nmap.image = i; this.nmap.needsUpdate = true; this.moving = 2; }).catch(() => {}); this.nmap.wrapS = this.nmap.wrapT = T.RepeatWrapping; this.nmap.repeat.set(1 / .30, 1 / .30); this.nmap.anisotropy = 8;
     this.makeMaterials(); this.build();
   }
   ground(m, paper) { // shading that knows what is resting on it
