@@ -34,7 +34,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;-webkit-t
 #cOpen{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:22px;background:#8c0f1c;color:#fff;border-radius:6px;font-weight:650;font-size:17px;text-decoration:none}
 #cWhere{font-size:14px;margin-top:10px;color:#5d544a;text-align:center;line-height:1.4}#cWhere b{color:#2a2521}#cWhere small{display:block;font-size:13px;max-height:4.2em;overflow:auto}
 #cTrail{font-size:14px;color:#5d544a;margin-top:14px;padding-top:12px;border-top:1px solid #ddd2bd;text-align:center}#cTrail:empty,#cTitle:empty,#cNote:empty,#cTo:empty,#cFrom:empty{display:none}
-.after{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.after{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:400px}#own{flex:1 0 100%}
 .after button{min-height:48px;padding:0 20px;border-radius:24px;border:0;background:rgba(20,16,12,.62);color:#fff;font-weight:600}
 .after #pass{background:#fff;color:#1d1a17}
 

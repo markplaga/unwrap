@@ -1,6 +1,6 @@
 # Unwrap
 
-Wrap any link as a gift. Paste a web address, pick a setting, paper, ribbon and tag, and send the link it gives you. Whoever opens it finds a wrapped box, pulls the ribbon, opens the paper, lifts the lid and reads your card. Then they can pass it on.
+Wrap any link as a gift. Paste a web address, pick a setting, paper, ribbon and tag, and send the link it gives you. Whoever opens it finds a wrapped box, pulls the ribbon, opens the paper, lifts the lid and reads your card. Then they can pass it on, or start a brand new gift of their own.
 
 Live: https://markplaga.github.io/unwrap/
 

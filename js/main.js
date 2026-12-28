@@ -85,6 +85,9 @@ function fillCard(g) {
 }
 $('again').onclick = () => present(data, true);
 $('pass').onclick = () => { const g = data, trail = [...(g.trail || []), g.from].filter(Boolean); openWrap({ url: g.url, title: g.title, note: '', to: '', from: g.to || '', scene: g.scene, paper: g.paper, ribbon: g.ribbon, trail }, 'Pass it on'); };
+// a clean sheet: nothing from the gift they were given comes along
+const blank = () => ({ url: '', to: '', from: '', title: '', note: '', scene: 'evening', paper: 'forest', ribbon: 'ivory', trail: [] });
+$('own').onclick = () => openWrap(blank(), 'Wrap your own gift');
 $('sound').onclick = () => { snd.wake(); const v = !snd.soundOn(); snd.setSound(v); $('sound').textContent = v ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', v); };
 
 /* ---------- wrapping ---------- */
@@ -113,8 +116,8 @@ $('send').onclick = async () => { const to = draft.to?.trim(); try { await navig
 $('gLink').onclick = e => e.target.select();
 $('back').onclick = () => setView('wrap');
 let peeked = null;
-$('peek').onclick = () => { peeked = draft; const g = unpack(draft.hash); present(g, true); $('again').dataset.back = '1'; $('pass').textContent = 'Back to sending'; };
-const passIt = $('pass').onclick; $('pass').onclick = () => { if (peeked) { draft = peeked; peeked = null; $('pass').textContent = 'Pass it on'; const d = draft; data = null; gift.reset(); gift.wantP = gift.wantL = undefined; dress(d, true); setView('give'); return; } passIt(); };
+$('peek').onclick = () => { peeked = draft; const g = unpack(draft.hash); present(g, true); $('again').dataset.back = '1'; $('pass').textContent = 'Back to sending'; $('own').hidden = true; };
+const passIt = $('pass').onclick; $('pass').onclick = () => { if (peeked) { draft = peeked; peeked = null; $('pass').textContent = 'Pass it on'; $('own').hidden = false; const d = draft; data = null; gift.reset(); gift.wantP = gift.wantL = undefined; dress(d, true); setView('give'); return; } passIt(); };
 
 /* ---------- the clock ---------- */
 let last = 0, slow = 0, n = 0, prev = { x: 0, y: 0, z: 0 };
@@ -136,9 +139,9 @@ async function start() {
   await Promise.race([document.fonts.load('60px "Gift Hand"'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
   gift = new Gift(stage); choices(); gift.onphase = p => { if (view === 'open' && p === 'paper') hint('paper'); }; gift.ontap = () => snd.thud(1.7); gift.onundone = () => { say('The ribbon is undone.'); };
   if (new URLSearchParams(location.search).has('test')) window.unwrap = { stage, gift, T, frame, advance, present, pause: v => stage.renderer.setAnimationLoop(v ? null : frame), quick(sec) { this.skip = true; for (let i = 0; i < sec * 30; i++) frame(last + 33.4); this.skip = false; }, go(sec) { this.skip = true; for (let i = 0; i < sec * 30; i++) frame(last + 33.4); this.skip = false; stage.dirty(); const g = stage.renderer.getContext(), px = new Uint8Array(4), sync = () => g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); for (let i = 0; i < 7; i++) { for (const p of stage.planes) p.step(stage.gift, false); sync(); } frame(last + 1); sync(); }, get view() { return view; } };
-  if (g) present(g); else { const d = store.get('draft'); openWrap({ scene: 'evening', paper: 'forest', ribbon: 'ivory', url: '', to: '', from: '', title: '', note: '', ...(d || {}), scene: pickOf(SCENES, d?.scene, 'evening'), paper: pickOf(PAPERS, d?.paper, 'forest'), ribbon: pickOf(RIBBONS, d?.ribbon, 'ivory'), trail: [] }); }
+  if (g) present(g); else { const d = store.get('draft'); openWrap({ ...blank(), ...(d || {}), scene: pickOf(SCENES, d?.scene, 'evening'), paper: pickOf(PAPERS, d?.paper, 'forest'), ribbon: pickOf(RIBBONS, d?.ribbon, 'ivory'), trail: [] }); }
   if (window.unwrap) { last = 1000; } else stage.renderer.setAnimationLoop(frame);
   import('./room.js').then(m => { room = m.setup({ stage, gift, $, framed, layout, isOpen: () => view === 'open', advance }); }).catch(() => {});
 }
-addEventListener('hashchange', () => { const g = unpack(location.hash); if (g && gift) present(g); });
+addEventListener('hashchange', () => { const g = unpack(location.hash); if (g && gift) { peeked = null; $('own').hidden = false; $('pass').textContent = 'Pass it on'; present(g); } });
 start();
