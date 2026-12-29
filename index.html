@@ -18,7 +18,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/hand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body data-view="load">
 <main>
@@ -65,14 +65,22 @@
 
   <section id="give" hidden aria-label="Give it">
     <h1 id="gTitle">It's ready to give</h1>
-    <p id="gText">Send this link. They'll find the gift waiting, and only see where it leads once they've opened it.</p>
+    <p id="gText">Send this link, or let someone beside you scan the code. They'll only see where it leads once they've opened it.</p>
     <label for="gLink" class="sr">Gift link</label><input id="gLink" readonly>
     <div class="btns"><button id="send" type="button">Send it</button><button id="copy" type="button">Copy link</button></div>
+    <button id="qr" type="button">Show QR code</button>
     <div class="btns quiet"><button id="peek" type="button">Open it as they will</button><button id="back" type="button">Change something</button></div>
     <p id="gMsg" class="msg" aria-live="polite"></p>
   </section>
+
+  <dialog id="code" aria-labelledby="qTitle">
+    <h2 id="qTitle" class="hand"></h2>
+    <img id="qImg" alt="QR code that opens this gift">
+    <p id="qText"></p>
+    <button id="qDone" type="button">Done</button>
+  </dialog>
 </main>
 <noscript><p style="padding:24px">This gift needs JavaScript to open.</p></noscript>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>

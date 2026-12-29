@@ -1,7 +1,7 @@
 import { Stage, SCENES, T } from './stage.js';
 import { Gift } from './gift.js';
 import { PAPERS, RIBBONS, MATCH, paperCanvas } from './papers.js';
-import { checkUrl, pack, unpack } from './link.js';
+import { checkUrl, pack, unpack, ordinary } from './link.js?v=2';
 import * as snd from './sound.js';
 
 const $ = id => document.getElementById(id), body = document.body, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -113,6 +113,20 @@ $('wrap').onsubmit = e => {
 };
 $('copy').onclick = async () => { const i = $('gLink'); try { await navigator.clipboard.writeText(i.value); $('gMsg').textContent = 'Copied. Paste it wherever you talk to them.'; } catch { i.focus(); i.select(); i.setSelectionRange(0, 99999); let ok = false; try { ok = document.execCommand('copy'); } catch { /* selected for them instead */ } $('gMsg').textContent = ok ? 'Copied. Paste it wherever you talk to them.' : 'The link is selected. Press and hold it to copy.'; } };
 $('send').onclick = async () => { const to = draft.to?.trim(); try { await navigator.share({ title: 'Something for you', text: to ? `${to}, this is for you.` : 'This is for you.', url: $('gLink').value }); $('gMsg').textContent = ''; } catch (e) { if (e.name !== 'AbortError') $('copy').click(); } };
+/* the code: someone beside you scans it and the wrapped gift opens on their phone */
+let awake = null;
+$('qr').onclick = async () => {
+  const b = $('qr'), d = $('code'); b.disabled = true; $('gMsg').textContent = '';
+  try {
+    const c = (await import('./code.js?v=2')).codeFor(HOME, draft.hash); if (view !== 'give') return;
+    if (!c) { $('gMsg').textContent = 'This gift holds too much to fit in a code. A shorter note may help, or send the link instead.'; return; }
+    const to = draft.to?.trim(); $('qTitle').textContent = to ? `${to}, this is for you` : 'This is for you'; $('qImg').src = c.src; $('qText').textContent = c.fine ? 'Point a phone camera here, close and steady. A shorter note makes a code that scans faster.' : 'Point a phone camera here to open it.';
+    d.showModal ? d.showModal() : d.setAttribute('open', ''); navigator.wakeLock?.request('screen').then(l => { if (d.open) awake = l; else l.release(); }).catch(() => {});
+  } catch { $('gMsg').textContent = "The code didn't load. Try again, or send the link."; } finally { b.disabled = false; }
+};
+const shut = () => { const d = $('code'); d.close ? d.close() : d.removeAttribute('open'); };
+$('qDone').onclick = shut; $('code').onclick = e => { if (e.target === $('code')) shut(); };
+$('code').addEventListener('close', () => { awake?.release().catch(() => {}); awake = null; });
 $('gLink').onclick = e => e.target.select();
 $('back').onclick = () => setView('wrap');
 let peeked = null;
@@ -132,8 +146,9 @@ function frame(now, xr) {
 }
 
 /* ---------- start ---------- */
+const arrived = () => { const o = ordinary(location.hash); if (o) history.replaceState(null, '', `${location.pathname}${location.search}#${o}`); return unpack(location.hash); };
 async function start() {
-  const g = unpack(location.hash); if (g) body.dataset.view = 'open';
+  const g = arrived(); if (g) body.dataset.view = 'open';
   if (g) { $('hello').textContent = words(g); $('hello').classList.add('on'); greeted = performance.now(); }
   try { stage = new Stage(cv); } catch { if (g) { data = g; showCard(); $('card').style.background = '#17130f'; } else { $('veil').classList.remove('off'); $('hello').textContent = "This browser can't show the gift."; $('hello').classList.add('on'); } return; }
   await Promise.race([document.fonts.load('60px "Gift Hand"'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
@@ -143,5 +158,5 @@ async function start() {
   if (window.unwrap) { last = 1000; } else stage.renderer.setAnimationLoop(frame);
   import('./room.js').then(m => { room = m.setup({ stage, gift, $, framed, layout, isOpen: () => view === 'open', advance }); }).catch(() => {});
 }
-addEventListener('hashchange', () => { const g = unpack(location.hash); if (g && gift) { peeked = null; $('own').hidden = false; $('pass').textContent = 'Pass it on'; present(g); } });
+addEventListener('hashchange', () => { const g = arrived(); if (g && gift) { if ($('code').open) shut(); peeked = null; $('own').hidden = false; $('pass').textContent = 'Pass it on'; present(g); } });
 start();
